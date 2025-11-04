@@ -1,0 +1,92 @@
+############################################################################################################
+########################################### # PROJET : WaifAPI # ###########################################
+############################################################################################################
+
+Contexte :
+Avec l’arrivée et le développement exponentiel de l’IA en ce début de XXIe siècle, n’importe qui pourrait affirmer que l’IA devient petit à 
+petit un outil indispensable à l’Homme, que ce soit dans la réalisation de tâches (comme la génération d’images, de vidéos, de vocaux...) ou 
+même dans l’apprentissage de matières ainsi que la résolution des problèmes quotidiens. Par « indispensable », j’entends que pour les tâches 
+répétitives d’aujourd’hui, ne pas utiliser l’IA pour les réaliser plus vite reviendrait à vouloir gaspiller du temps.
+
+Objectif :
+Mon but final est de pouvoir confier des tâches complexes à l’IA (par exemple la création d’une application web), à partir d’instructions 
+données, me permettant de gagner du temps sur la réalisation d’autres tâches que l’IA ne saurait accomplir au moment voulu.
+
+Moyen :
+Pour y parvenir, je songe à utiliser l’API interactive de Gemini ou de ChatGPT : mon choix dépendra de l’option qui offrira la meilleure 
+performance sans aucune dépense de ma part. Cette API sera sollicitée dans un (ou plusieurs) script Python, qui, à l’aide d’un dialogue, 
+résoudra ma demande initiale.
+
+Exemple :
+Lancement du script Python Script : Quelle est votre requête ? 
+Utilisateur : Crée-moi un fichier nommé "gemini.txt" à la racine de D: puis écris "hello world !" dedans. 
+Script : * envoie la requête à l’IA + capture d’écran * 
+IA : Il faut ouvrir l’explorateur de fichiers. 
+Script : ouvre l’explorateur de fichiers + envoie une capture d’écran 
+IA : Il faut se positionner sur D: 
+Script : ... 
+IA : Il faut faire clic droit → Nouveau → Fichier texte 
+Script : ... 
+... et ainsi de suite.
+
+############################################################################################################
+########################################### # BLOCK DU PROJET  # ###########################################
+############################################################################################################
+
+    >> Interface Utilisateur (main.py)
+Reçoit la requête en langage naturel
+Appelle ai_engine.py pour interpréter la demande
+Affiche les réponses ou les étapes à suivre
+Peut appeler executor.py pour exécuter une action
+Peut appeler visual_feedback.py pour capturer l’écran
+Dialogue avec l’utilisateur
+Coordonne les autres modules
+
+    >> Dialogue avec l’IA (ai_engine.py)
+Envoie la requête à l’IA (via API ou interface web automatisée)
+Reçoit une réponse structurée
+Peut consulter memory.py pour garder le contexte
+Traduit les intentions de l’utilisateur en étapes
+Fournit des instructions à main.py ou executor.py
+
+    >> Exécution des actions (executor.py)
+Reçoit une instruction
+Utilise des bibliothèques comme os, pyautogui pour agir
+Retourne un statut (succès, erreur, etc.)
+Exécute les étapes données par l’IA
+Peut demander une capture via visual_feedback.py
+
+    >> Capture et retour visuel (visual_feedback.py)
+Prend des captures d’écran ou des vidéos
+Peut les envoyer à l’IA pour analyse
+Permet à l’IA de guider visuellement l’utilisateur
+Fournit du contexte visuel à ai_engine.py
+Peut être déclenché par executor.py ou main.py
+
+    >> Contexte et historique (memory.py)
+Stocke les étapes déjà réalisées
+Permet à l’IA de suivre une logique
+Peut être utilisé pour reprendre une session
+Consulté par ai_engine.py ou main.py
+Mis à jour après chaque étape
+
+[Blocs bonus :]
+
+    >> Configuration centrale (config.py)
+Sert à centraliser tous les paramètres du projet.
+
+    >> Fonctions utilitaires (utils.py)
+Regroupe les fonctions génériques utilisées dans plusieurs modules.
+
+############################################################################################################
+########################################### # UPGRADE DU PROJET # ##########################################
+############################################################################################################
+
+Problème	                            Fichiers à modifier
+
+Mauvaise compréhension de la requête	ai_engine.py, utils.py, memory.py
+Réponse IA trop vague	                ai_engine.py, mock_ai_response()
+Action non réalisable	                executor.py, utils.py
+Besoin de contexte visuel	            visual_feedback.py
+Perte de logique ou d’historique	    memory.py
+Ajout de nouvelles capacités	        executor.py, ai_engine.py, config.py
